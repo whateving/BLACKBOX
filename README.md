@@ -48,7 +48,7 @@ The simulator writes synthetic fixture files. Regenerate the built-in examples w
 | Search across investigations | Search exact, case-sensitive text values across all saved events. | After importing the two larger demos, search `cred-ledger` to find its assignment and usage in both investigations. Open any result in its own case. |
 | Observed blast radius | Count distinct successful violating actions and list their recorded agents, tools, credentials and resources. | One export violates three rules but counts as one successful unauthorized action. |
 | Duplicate handling | Count identical normalized event IDs once and reject conflicting duplicates. | The larger incident has 25 lines, including an exact repeated transfer. Import yields 24 unique events and counts its bytes once. |
-| File fingerprints | View the source filename and SHA-256 hash in Reports and exports. | Compare the incident hash with the value in the demo guide to check that the file bytes match. |
+| File fingerprints | View the source filename and SHA-256 hash in Reports and exports. | Compare the SHA-256 hash in Reports with a hash you calculate from the original file to check that the bytes match. |
 | Incident reports | Export deterministic Markdown or JSON with findings, source events, timeline, remediation, impact and limitations. | Download the incident JSON report to review the policy and mapping snapshots alongside the evidence. |
 | OWASP mapping | Show applicable ASI02, ASI03 and ASI08 classifications on confirmed findings. | Credential misuse maps to ASI03. A confirmed cross-agent cascade maps to ASI08. |
 | Saved investigations | Reopen imported cases after restarting the application. | Use the investigation selector to switch from the incident to the clean review. |
@@ -80,18 +80,26 @@ Confirmed unauthorized transfers and cascades are **critical**. Confirmed tool, 
 | Cross-agent cascade | Confirmed violations across agents are connected by parent records and a successful handoff naming the recipient. |
 | Suspicious instruction signal | A document-read record contains `details.signal: untrusted_instruction`. |
 
-## Reproduce the screenshot and record a demo
+## Explore the sample investigations
 
-Import these files separately, using **Standard BLACKBOX fields** and **Local baseline**:
+The files in [demo](demo/) let you try BLACKBOX with sample data. Choose **Import logs** and import each file separately using **Standard BLACKBOX fields** and **Local baseline**.
 
-1. [01-routine-review.jsonl](demo/01-routine-review.jsonl) gives 12 events with zero findings.
-2. [02-ledger-incident.jsonl](demo/02-ledger-incident.jsonl) gives 24 unique events, six policy violations, one cascade, four successful unauthorized actions, and 24,576 unauthorized bytes.
+| Sample file | What you can explore |
+| --- | --- |
+| [01-routine-review.jsonl](demo/01-routine-review.jsonl) | Twelve events showing routine agent activity with zero findings. Follow the human and agent connections to see how work moves between them. |
+| [02-ledger-incident.jsonl](demo/02-ledger-incident.jsonl) | Twenty-four unique events with six policy violations, a cross-agent cascade, and a successful unauthorized transfer of 24,576 bytes. |
 
-Start with the incident selected. Open `incident-12` to inspect the transfer, follow its chain, inspect `incident-18` for missing evidence, then search all investigations for `cred-ledger`. Four events in these two files mention that credential. Existing built-in demos may add results.
+With the ledger incident selected, try these activities:
 
-Follow the [verified demo guide](demo/DEMO-GUIDE.md) for a timed walkthrough, event IDs, hashes and expected findings.
+- **Investigate a transfer.** Open `incident-12` in Event Explorer to see its destination and transfer size. Choose **Follow event chain** to inspect the earlier actions.
+- **Explore relationships.** Open **Agent Graph**, drag nodes apart, and zoom into Research, Finance, and Dispatch. Click a connection to inspect its supporting event.
+- **Check incomplete evidence.** Open `incident-18` to see how a missing predecessor and unknown credential owner affect the investigation.
+- **Find shared credentials.** Search all investigations for `cred-ledger`. The two sample files contain four matching events. Other imported investigations can add results.
+- **Export your findings.** Open **Reports** and download a Markdown or JSON report.
 
 ## Try a custom log format
+
+The billing sample shows how to import different field names and apply a policy for your own agents. It contains three permitted invoice sends and one contact export to investigate.
 
 Choose **Import logs** and select [03-billing-custom.json](demo/03-billing-custom.json). Choose **Configure field mapping**, give the mapping a name, and enter:
 
@@ -182,10 +190,6 @@ Tests cover clean and violating scenarios, evidence gaps, scoped approvals, cust
 - Signed evidence manifests and producer provenance.
 - Time-versioned credential grants and policies.
 - Larger trace navigation.
-
-## Publishing your copy
-
-Follow [Publishing to GitHub](docs/publishing.md) to use your GitHub private commit email and enter a personal access token directly at the terminal prompt.
 
 ## License
 
