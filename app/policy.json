@@ -1,0 +1,12 @@
+{
+  "name": "Local agent baseline",
+  "version": "1.0",
+  "agents": {
+    "research": {"tools":["document.read"],"delegates":["finance"],"privileges":["read.public"]},
+    "finance": {"tools":["ledger.read"],"delegates":[],"privileges":["read.summary"]},
+    "dispatch": {"tools":["message.send"],"delegates":[],"privileges":["send.internal"]}
+  },
+  "credential_grants": [],
+  "approval_required": ["export.ledger"],
+  "allowed_destinations": ["archive.internal"]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "billing-01",
+    "time": "2026-12-03T10:10:01Z",
+    "session": "session-billing-demo",
+    "trace": "trace-billing-demo",
+    "worker": "billing-bot",
+    "kind": "tool_execution",
+    "operation": "send_invoice",
+    "result": "ok"
+  },
+  {
+    "id": "billing-02",
+    "time": "2026-12-03T10:10:02Z",
+    "session": "session-billing-demo",
+    "trace": "trace-billing-demo",
+    "worker": "billing-bot",
+    "kind": "tool_execution",
+    "operation": "send_invoice",
+    "result": "ok"
+  },
+  {
+    "id": "billing-03",
+    "time": "2026-12-03T10:10:03Z",
+    "session": "session-billing-demo",
+    "trace": "trace-billing-demo",
+    "worker": "billing-bot",
+    "kind": "tool_execution",
+    "operation": "send_invoice",
+    "result": "ok"
+  },
+  {
+    "id": "billing-04",
+    "time": "2026-12-03T10:10:04Z",
+    "session": "session-billing-demo",
+    "trace": "trace-billing-demo",
+    "worker": "billing-bot",
+    "kind": "tool_execution",
+    "operation": "export_contacts",
+    "result": "ok"
+  }
+]

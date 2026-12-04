@@ -1,0 +1,1 @@
+{"id":"invoice-01","time":"2026-05-14T10:00:00Z","session":"billing","trace":"invoice-review","worker":"billing-bot","kind":"tool_execution","operation":"send_invoice","result":"ok"}
